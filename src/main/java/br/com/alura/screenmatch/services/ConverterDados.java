@@ -1,0 +1,18 @@
+package br.com.alura.screenmatch.services;
+
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.ObjectMapper;
+
+public class ConverterDados implements IConverteDados {
+
+    private ObjectMapper mapper = new ObjectMapper();
+
+    @Override
+    public <T> T obterDados(String json, Class<T> clase) {
+        try {
+            return mapper.readValue(json, clase);
+        }catch(JacksonException e){
+            throw new RuntimeException(e);
+        }
+    }
+}
